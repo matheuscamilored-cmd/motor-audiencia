@@ -1,0 +1,68 @@
+# Persona: jogador competitivo de MOBA (League of Legends)
+# Cada campo está explicado ao lado. Copie este arquivo para criar outra persona.
+
+nome: Jogador competitivo de LoL
+descricao: >
+  Pessoa que joga partidas ranqueadas, acompanha o cenário competitivo,
+  procura duo, discute builds e se identifica por rota (main jungle, adc...).
+
+# Termos que contam como sinal de interesse. Comparação sem acento e sem
+# diferença de maiúscula; '#lol' e 'lol' batem igual. Frases valem inteiras.
+palavras_chave:
+  - lol
+  - league of legends
+  - ranqueada
+  - elo
+  - main
+  - build
+  - jungle
+  - adc
+  - duo
+  - md10
+  - riot
+
+# Perfis de referência: de onde saem os candidatos (engajamento e seguidores).
+sementes:
+  - rafa_jungle_br
+  - lu.adc.main
+  - elo_alto_cast
+  - duo_md10_oficial
+
+# Categoria do perfil que conta como sinal (sinal "categoria").
+categorias_alvo:
+  - Gamer
+  - Criador de jogos digitais
+  - Atleta de eSports
+
+# Peso de cada sinal na nota final. A nota vai de 0 a 100:
+#   nota = 100 x soma(peso x min(acertos / saturacao, 1)) / soma(pesos)
+pesos:
+  palavras_bio: 30          # termos distintos na bio e no nome exibido
+  palavras_posts: 20        # ocorrências dos termos nas legendas recentes
+  engajamento: 20           # curtidas/comentários nas sementes
+  intersecao_sementes: 20   # quantas sementes a pessoa segue
+  categoria: 10             # categoria do perfil está em categorias_alvo
+
+# Quantos acertos já valem a nota cheia do sinal (opcional).
+saturacao:
+  palavras_bio: 3
+  palavras_posts: 6
+  engajamento: 3
+  intersecao_sementes: 3
+  categoria: 1
+
+# Corte mínimo. Pode ser trocado na hora com --min-score.
+score_minimo: 40
+
+filtro:
+  remover_privados: true
+  remover_desativados: true
+
+# LGPD: minimização. Com false, e-mail e telefone públicos não são gravados.
+privacidade:
+  coletar_contato: true
+
+coleta:
+  posts_por_perfil: 12
+  seguidores_por_semente: 1000
+  engajadores_por_semente: 500

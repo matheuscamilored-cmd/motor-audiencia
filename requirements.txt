@@ -1,0 +1,3 @@
+PyYAML>=6.0
+rich>=13.0      # opcional: interface colorida (sem ele, a saída é texto simples)
+pytest>=8.0     # só para rodar os testes
